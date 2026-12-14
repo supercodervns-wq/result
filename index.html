@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Marksheet Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">✓</div><div><h1>Smart Marksheet</h1><p>Student Result Management System</p></div></div>
+    <nav><a href="#dashboard">Dashboard</a><a href="#students">Students</a><a href="#results">Results</a><a href="#merit">Merit List</a></nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div><span class="eyebrow">ACADEMIC MANAGEMENT</span><h2>Manage results.<br><span>Generate marksheets.</span></h2>
+      <p>Import student records, calculate grades and pass/fail status, and export clean result files.</p></div>
+      <div class="hero-mark">📘</div>
+    </section>
+
+    <section id="dashboard" class="stats">
+      <article class="stat"><span>Total Students</span><strong id="totalCount">0</strong><small>Records loaded</small></article>
+      <article class="stat"><span>Passed</span><strong id="passCount">0</strong><small class="green">Successful results</small></article>
+      <article class="stat"><span>Failed</span><strong id="failCount">0</strong><small class="red">Needs improvement</small></article>
+      <article class="stat"><span>Class Average</span><strong id="average">—</strong><small>Overall percentage</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><span class="eyebrow">DATA MANAGEMENT</span><h2>Import student data</h2></div><span class="pill">CSV supported</span></div>
+      <div class="upload-row">
+        <label class="file-picker">📂 Choose CSV file<input type="file" id="csvFile" accept=".csv,text/csv"></label>
+        <button class="btn secondary" id="sampleBtn">Load sample data</button>
+        <button class="btn secondary" id="templateBtn">Download CSV template</button>
+        <span id="fileName" class="muted">No file selected</span>
+      </div>
+      <p class="hint">Required columns: rollno, name, class, subject marks. You can include multiple subjects as separate columns, for example English, Maths, Science.</p>
+      <div class="threshold-row"><label>Passing marks per subject (%) <input type="number" id="passThreshold" min="0" max="100" value="33"></label><label>Maximum marks per subject <input type="number" id="maxMarks" min="1" value="100"></label><button class="btn primary" id="calculateBtn">Calculate results</button></div>
+    </section>
+
+    <section id="students" class="panel">
+      <div class="section-heading"><div><span class="eyebrow">STUDENT RECORDS</span><h2>Student marks</h2></div><input class="search" id="search" placeholder="Search name, roll no or class..."></div>
+      <div class="table-wrap"><table><thead id="studentHead"></thead><tbody id="studentBody"><tr><td class="empty" colspan="8">Import a CSV file or load sample data to get started.</td></tr></tbody></table></div>
+    </section>
+
+    <section id="results" class="panel">
+      <div class="section-heading"><div><span class="eyebrow">RESULTS</span><h2>Generated marksheets</h2></div><div class="actions"><button class="btn secondary" id="exportResults">Export results CSV</button><button class="btn secondary" id="exportPass">Pass list CSV</button><button class="btn secondary" id="exportFail">Fail list CSV</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Roll No.</th><th>Student</th><th>Class</th><th>Total</th><th>Percentage</th><th>Grade</th><th>Status</th><th></th></tr></thead><tbody id="resultBody"><tr><td colspan="8" class="empty">Results will appear here after calculation.</td></tr></tbody></table></div>
+    </section>
+
+    <section id="merit" class="panel">
+      <div class="section-heading"><div><span class="eyebrow">TOP PERFORMERS</span><h2>Merit list</h2></div><button class="btn secondary" id="exportMerit">Export merit list</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Roll No.</th><th>Student</th><th>Class</th><th>Total</th><th>Percentage</th><th>Grade</th></tr></thead><tbody id="meritBody"><tr><td colspan="7" class="empty">Merit list will appear after calculation.</td></tr></tbody></table></div>
+    </section>
+    <footer>Smart Marksheet Management System <span>•</span> Data stays in this browser session.</footer>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
